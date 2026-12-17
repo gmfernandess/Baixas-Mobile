@@ -1,0 +1,34 @@
+ROBO LACRE AZUL - GEOCALL
+=========================
+
+Arquivos
+  main.py          -> rode este
+  lacre.py         -> passos dentro da OS (Editar > Adicionar Materiais > Salva)
+  geocall.py       -> login, menus, busca e leitura da lista
+  config.py        -> material, deposito, lista de TSS
+  .env.exemplo     -> modelo do arquivo com usuario/senha
+  requirements.txt -> bibliotecas
+
+Instalar (uma vez, no terminal do VS Code, dentro desta pasta)
+  pip install -r requirements.txt
+  playwright install chromium
+
+Configurar
+  1. Copie ".env.exemplo" para ".env"
+  2. Coloque seu usuario e senha do GeoCall no .env
+  3. Ajuste DATA_INICIO e DATA_FIM se precisar
+
+Rodar
+  python main.py
+
+  Na primeira vez deixe MODO_TESTE=1: ele lanca so 1 OS e para.
+  Confira essa OS no GeoCall. Se estiver certo, mude para MODO_TESTE=0
+  e rode de novo para fazer todas.
+
+  Para parar no meio: Ctrl+C no terminal.
+  Cada OS fica registrada em resultado_lacre.csv (abre no Excel).
+
+Regras
+  - So lanca em OS cuja TSS esta na lista do config.py
+  - Pula OS que ja tem qualquer LACRE
+  - Para sozinho se der 3 erros seguidos ou se algo sair diferente do esperado
